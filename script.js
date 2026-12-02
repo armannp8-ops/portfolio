@@ -179,9 +179,33 @@ function clearTerminal() {
     }
 }
 
+
+// --- 4. AWS API GATEWAY CONNECTION ---
+
+const API_URL = "https://tmtsm7cmkf.execute-api.us-east-1.amazonaws.com/visitors";
+
+async function testBackend() {
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        console.log("AWS Backend Connected!");
+        console.log("Backend response:", data);
+
+    } catch (error) {
+        console.error("AWS API connection failed:", error);
+    }
+}
+
 // --- INITIALIZATION ---
 document.addEventListener("DOMContentLoaded", () => {
     typeEffect();
+    testBackend();
 
     const introSection = document.querySelector(".intro-section");
     if (introSection) {
