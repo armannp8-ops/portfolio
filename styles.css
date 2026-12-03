@@ -457,6 +457,9 @@ h2 {
 
 
 .visitor-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
     padding: 20px 40px;
     background: radial-gradient(ellipse at center, rgba(255, 130, 0, 0.18) 0%, transparent 70%);
 }
@@ -469,35 +472,36 @@ h2 {
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
-    /* no filter here */
 }
 
 .visitor-digit.comma {
     aspect-ratio: 14 / 64;
 }
 
-/* Steady dim amber number */
+/* Steady amber number */
 .trace-base {
     stroke: #ffb347;
     stroke-width: 10;
     opacity: 0.75;
 }
 
+/* Moving spark: three stacked strokes, no blur filters */
 .spark {
     stroke-dasharray: 18 82;
     stroke-dashoffset: 18;
     animation: traceDigit 1.3s linear infinite;
 }
 
-/* Glowing spark that runs along the stroke */
-
+.spark.halo-outer { stroke: rgba(255, 110, 0, 0.12); stroke-width: 34; }
+.spark.halo-mid   { stroke: rgba(255, 150, 20, 0.28); stroke-width: 22; }
+.spark.core       { stroke: #fff4c2; stroke-width: 10.5; }
 
 @keyframes traceDigit {
     to { stroke-dashoffset: -82; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .trace-spark { animation: none; opacity: 0; }
+    .spark { animation: none; opacity: 0; }
 }
 
 .visitor-status {
