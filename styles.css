@@ -456,68 +456,63 @@ h2 {
 
 .visitor-count {
     position: relative;
-    display: inline-block;
+    display: inline-flex;
+    gap: 5px;
 
     color: #ffb347;
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: bold;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
 
-    /* Subtle, constant glow */
-    text-shadow:
-        0 0 3px rgba(255, 180, 71, 0.5),
-        0 0 8px rgba(255, 100, 0, 0.2);
+    text-shadow: 0 0 4px rgba(255, 150, 30, 0.25);
 }
 
-/* Small travelling electric spark */
-.visitor-count::after {
+.visitor-digit {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+}
+
+/* Animated electric highlight around each digit */
+@property --electric-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.visitor-digit::after {
     content: "";
     position: absolute;
+    inset: -3px;
+    border-radius: 3px;
+    padding: 1px;
 
-    top: 15%;
-    left: -15%;
-
-    width: 16px;
-    height: 12px;
-
-    background: #fff4c2;
-    clip-path: polygon(
-        55% 0%,
-        35% 42%,
-        70% 42%,
-        20% 100%,
-        38% 55%,
-        5% 55%
+    background: conic-gradient(
+        from var(--electric-angle),
+        transparent 0deg,
+        transparent 315deg,
+        rgba(255, 140, 0, 0.3) 330deg,
+        #fff4c2 340deg,
+        #ff8c00 350deg,
+        transparent 360deg
     );
 
-    filter:
-        drop-shadow(0 0 3px #ffcc66)
-        drop-shadow(0 0 7px #ff6500);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
 
-    opacity: 0;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 2px #ff8c00);
+
+    animation: electricBorder 2.5s linear infinite;
     pointer-events: none;
-
-    animation: electricZap 3s infinite;
 }
 
-@keyframes electricZap {
-    0%, 10% {
-        left: -15%;
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    35% {
-        left: 105%;
-        opacity: 1;
-    }
-
-    40%, 100% {
-        left: 105%;
-        opacity: 0;
+@keyframes electricBorder {
+    to {
+        --electric-angle: 360deg;
     }
 }
 

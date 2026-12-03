@@ -216,8 +216,17 @@ async function testBackend() {
             const easedProgress = 1 - Math.pow(1 - progress, 3);
             const currentCount = Math.round(finalCount * easedProgress);
 
-            countElement.textContent =
-                currentCount.toLocaleString("en-US");
+            countElement.innerHTML = currentCount
+                .toLocaleString("en-US")
+                .split("")
+                .map(char => {
+                    if (char === ",") {
+                        return '<span class="visitor-comma">,</span>';
+                    }
+
+                    return `<span class="visitor-digit">${char}</span>`;
+                })
+                .join("");
 
             if (progress < 1) {
                 requestAnimationFrame(animateCount);
