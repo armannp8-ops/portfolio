@@ -205,7 +205,9 @@ function renderElectricDigits(el, value) {
         const d = DIGIT_PATHS[ch];
         return `<svg class="visitor-digit" viewBox="0 0 40 64" aria-hidden="true">
             <path class="trace-base" d="${d}" pathLength="100"/>
-            <path class="trace-spark" d="${d}" pathLength="100"/>
+            <path class="spark halo-outer" d="${d}" pathLength="100"/>
+            <path class="spark halo-mid" d="${d}" pathLength="100"/>
+            <path class="spark core" d="${d}" pathLength="100"/>
         </svg>`;
     }).join("");
     el.setAttribute("aria-label", value.toLocaleString("en-US") + " visitors");
