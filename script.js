@@ -185,6 +185,9 @@ function clearTerminal() {
 const API_URL = "https://h4lbvqpbwb.execute-api.ap-south-2.amazonaws.com/visitors";
 
 async function testBackend() {
+    const countElement = document.getElementById("visitor-count");
+    const statusElement = document.getElementById("visitor-status");
+
     try {
         const response = await fetch(API_URL);
 
@@ -194,11 +197,47 @@ async function testBackend() {
 
         const data = await response.json();
 
+        if (!Number.isFinite(Number(data.visitors))) {
+            throw new Error("Invalid visitor count received");
+        }
+
+        const finalCount = Number(data.visitors);
+
+        // Animate the counter from zero to the returned value
+        const duration = 1200;
+        const startTime = performance.now();
+
+        function animateCount(currentTime) {
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+            const currentCount = Math.round(finalCount * easedProgress);
+
+            countElement.textContent =
+                currentCount.toLocaleString("en-US");
+
+            if (progress < 1) {
+                requestAnimationFrame(animateCount);
+            }
+        }
+
+        requestAnimationFrame(animateCount);
+
+        statusElement.textContent = "[ LIVE · AWS SERVERLESS ]";
+        statusElement.classList.add("online");
+
         console.log("AWS Backend Connected!");
         console.log("Backend response:", data);
 
     } catch (error) {
         console.error("AWS API connection failed:", error);
+
+        countElement.textContent = "---";
+        statusElement.textContent = "[ BACKEND OFFLINE ]";
+        statusElement.classList.add("error");
     }
 }
 

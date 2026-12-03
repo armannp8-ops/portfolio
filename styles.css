@@ -432,3 +432,80 @@ h2 {
         width: 100%;
     }
 }
+
+.hero-visitor-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    margin-top: 28px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-visitor-prefix {
+    color: #888;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+}
+
+.visitor-count {
+    display: inline-block;
+    color: #ffb347;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: bold;
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 5px #ffcc66,
+        0 0 12px #ff8c00,
+        0 0 25px #ff4500,
+        0 0 40px rgba(255, 69, 0, 0.8);
+
+    animation: fieryFlicker 2.2s infinite alternate;
+}
+
+.visitor-status {
+    color: #777;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+.visitor-status.online {
+    color: #00ff66;
+}
+
+.visitor-status.error {
+    color: #ff5f56;
+}
+
+@keyframes fieryFlicker {
+    0% {
+        filter: brightness(1);
+        text-shadow: 0 0 5px #ffcc66, 0 0 12px #ff8c00, 0 0 25px #ff4500;
+    }
+
+    50% {
+        filter: brightness(1.25);
+        text-shadow: 0 0 8px #fff0a0, 0 0 20px #ff8c00,
+                     0 0 35px #ff4500, 0 0 50px rgba(255, 69, 0, 0.7);
+    }
+
+    100% {
+        filter: brightness(1.1);
+        text-shadow: 0 0 9px #fff0a0, 0 0 20px #ff8c00,
+                     0 0 40px #ff4500, 0 0 60px rgba(255, 69, 0, 0.8);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .visitor-count {
+        animation: none;
+    }
+}
