@@ -208,28 +208,15 @@ async function testBackend() {
         const startTime = performance.now();
 
         function animateCount(currentTime) {
-            const progress = Math.min(
-                (currentTime - startTime) / duration,
-                1
-            );
-
+            const progress = Math.min((currentTime - startTime) / duration, 1);
             const easedProgress = 1 - Math.pow(1 - progress, 3);
             const currentCount = Math.round(finalCount * easedProgress);
 
-            countElement.innerHTML = currentCount
-                .toLocaleString("en-US")
-                .split("")
-                .map(char => {
-                    if (char === ",") {
-                        return '<span class="visitor-comma">,</span>';
-                    }
-
-                    return `<span class="visitor-digit">${char}</span>`;
-                })
-                .join("");
-
             if (progress < 1) {
+                countElement.textContent = currentCount.toLocaleString("en-US");
                 requestAnimationFrame(animateCount);
+            } else {
+                renderElectricDigits(countElement, finalCount);
             }
         }
 
@@ -253,6 +240,35 @@ async function testBackend() {
 // --- INITIALIZATION ---
 document.addEventListener("DOMContentLoaded", () => {
     typeEffect();
+    // Single-stroke digit paths (viewBox 0 0 40 64)
+    const DIGIT_PATHS = {
+        "0": "M20 4 C8 4 6 16 6 32 C6 48 8 60 20 60 C32 60 34 48 34 32 C34 16 32 4 20 4 Z",
+        "1": "M10 16 L22 6 L22 60",
+        "2": "M7 16 C7 4 33 4 33 18 C33 30 8 44 7 60 L34 60",
+        "3": "M7 8 C14 3 32 4 32 18 C32 28 24 31 16 31 C26 31 34 36 34 46 C34 60 14 63 6 56",
+        "4": "M28 60 L28 4 L5 42 L36 42",
+        "5": "M32 5 L10 5 L8 30 C20 24 34 30 34 44 C34 60 14 63 6 54",
+        "6": "M30 6 C14 6 7 20 7 42 C7 62 34 62 34 44 C34 28 14 26 8 40",
+        "7": "M5 5 L35 5 L16 60",
+        "8": "M20 31 C8 31 8 5 20 5 C32 5 32 31 20 31 C6 31 6 60 20 60 C34 60 34 31 20 31 Z",
+        "9": "M10 58 C26 58 33 44 33 22 C33 2 6 2 6 20 C6 36 26 38 32 24"
+    };
+
+    function renderElectricDigits(el, value) {
+        el.innerHTML = value.toLocaleString("en-US").split("").map(ch => {
+            if (ch === ",") {
+                return `<svg class="visitor-digit comma" viewBox="0 0 14 64" aria-hidden="true">
+                    <path class="trace-base" d="M7 54 L4 63" pathLength="100"/>
+                </svg>`;
+            }
+            const d = DIGIT_PATHS[ch];
+            return `<svg class="visitor-digit" viewBox="0 0 40 64" aria-hidden="true">
+                <path class="trace-base" d="${d}" pathLength="100"/>
+                <path class="trace-spark" d="${d}" pathLength="100"/>
+            </svg>`;
+        }).join("");
+        el.setAttribute("aria-label", value.toLocaleString("en-US") + " visitors");
+    }
     testBackend();
 
     const introSection = document.querySelector(".intro-section");
