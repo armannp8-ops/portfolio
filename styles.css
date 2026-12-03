@@ -492,8 +492,6 @@ h2 {
     animation: traceDigit 1.3s linear infinite;
 }
 
-.spark.halo-outer { stroke: rgba(255, 110, 0, 0.12); stroke-width: 34; }
-.spark.halo-mid   { stroke: rgba(255, 150, 20, 0.28); stroke-width: 22; }
 .spark.core       { stroke: #fff4c2; stroke-width: 10.5; }
 
 @keyframes traceDigit {

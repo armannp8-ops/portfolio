@@ -195,6 +195,21 @@ const DIGIT_PATHS = {
     "9": "M10 58 C26 58 33 44 33 22 C33 2 6 2 6 20 C6 36 26 38 32 24"
 };
 
+const HALO_LAYERS = 14; // try anything from 10 to 20
+
+function haloPaths(d) {
+    let out = "";
+    for (let i = HALO_LAYERS - 1; i >= 0; i--) {   // widest first, tightest on top
+        const t = i / (HALO_LAYERS - 1);            // 0 = near core, 1 = outermost
+        const width = (12 + t * 36).toFixed(1);     // 12 -> 48
+        const alpha = (0.075 - t * 0.045).toFixed(3);
+        const g = Math.round(180 - t * 80);         // yellow-orange -> deep orange
+        const b = Math.round(40 - t * 40);
+        out += `<path class="spark" d="${d}" pathLength="100" style="stroke:rgba(255,${g},${b},${alpha});stroke-width:${width}"/>`;
+    }
+    return out;
+}
+
 function renderElectricDigits(el, value) {
     el.innerHTML = value.toLocaleString("en-US").split("").map(ch => {
         if (ch === ",") {
@@ -205,8 +220,7 @@ function renderElectricDigits(el, value) {
         const d = DIGIT_PATHS[ch];
         return `<svg class="visitor-digit" viewBox="0 0 40 64" aria-hidden="true">
             <path class="trace-base" d="${d}" pathLength="100"/>
-            <path class="spark halo-outer" d="${d}" pathLength="100"/>
-            <path class="spark halo-mid" d="${d}" pathLength="100"/>
+            ${haloPaths(d)}
             <path class="spark core" d="${d}" pathLength="100"/>
         </svg>`;
     }).join("");
