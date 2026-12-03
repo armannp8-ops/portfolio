@@ -455,19 +455,77 @@ h2 {
 }
 
 .visitor-count {
+    position: relative;
     display: inline-block;
+
     color: #ffb347;
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: bold;
     letter-spacing: 4px;
 
+    /* Subtle, constant glow */
     text-shadow:
-        0 0 5px #ffcc66,
-        0 0 12px #ff8c00,
-        0 0 25px #ff4500,
-        0 0 40px rgba(255, 69, 0, 0.8);
+        0 0 3px rgba(255, 180, 71, 0.5),
+        0 0 8px rgba(255, 100, 0, 0.2);
+}
 
-    animation: fieryFlicker 2.2s infinite alternate;
+/* Small travelling electric spark */
+.visitor-count::after {
+    content: "";
+    position: absolute;
+
+    top: 15%;
+    left: -15%;
+
+    width: 16px;
+    height: 12px;
+
+    background: #fff4c2;
+    clip-path: polygon(
+        55% 0%,
+        35% 42%,
+        70% 42%,
+        20% 100%,
+        38% 55%,
+        5% 55%
+    );
+
+    filter:
+        drop-shadow(0 0 3px #ffcc66)
+        drop-shadow(0 0 7px #ff6500);
+
+    opacity: 0;
+    pointer-events: none;
+
+    animation: electricZap 3s infinite;
+}
+
+@keyframes electricZap {
+    0%, 10% {
+        left: -15%;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    35% {
+        left: 105%;
+        opacity: 1;
+    }
+
+    40%, 100% {
+        left: 105%;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .visitor-count::after {
+        animation: none;
+        opacity: 0;
+    }
 }
 
 .visitor-status {
@@ -485,24 +543,7 @@ h2 {
     color: #ff5f56;
 }
 
-@keyframes fieryFlicker {
-    0% {
-        filter: brightness(1);
-        text-shadow: 0 0 5px #ffcc66, 0 0 12px #ff8c00, 0 0 25px #ff4500;
-    }
 
-    50% {
-        filter: brightness(1.25);
-        text-shadow: 0 0 8px #fff0a0, 0 0 20px #ff8c00,
-                     0 0 35px #ff4500, 0 0 50px rgba(255, 69, 0, 0.7);
-    }
-
-    100% {
-        filter: brightness(1.1);
-        text-shadow: 0 0 9px #fff0a0, 0 0 20px #ff8c00,
-                     0 0 40px #ff4500, 0 0 60px rgba(255, 69, 0, 0.8);
-    }
-}
 
 @media (prefers-reduced-motion: reduce) {
     .visitor-count {
