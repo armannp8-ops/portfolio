@@ -182,7 +182,7 @@ function clearTerminal() {
 
 // --- 4. AWS API GATEWAY CONNECTION ---
 
-const API_URL = "https://tmtsm7cmkf.execute-api.us-east-1.amazonaws.com/visitors";
+const API_URL = "https://h4lbvqpbwb.execute-api.ap-south-2.amazonaws.com/visitors";
 
 async function testBackend() {
     try {
