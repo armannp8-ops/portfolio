@@ -11,8 +11,8 @@ html {
     scroll-snap-type: y mandatory;
     background-color: #0d0d0d;
     color: #f0f0f0;
-    font-family: 'Courier Prime', monospace;
-    font-weight: 700;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 400;
 }
 
 /* Hero Section Snap */
