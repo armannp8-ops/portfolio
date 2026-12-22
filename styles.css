@@ -123,7 +123,7 @@ h2 {
     }
 
     html {
-        scroll-snap-type: y mandatory;
+        scroll-snap-type: y proximity;
     }
 
     .hero-section {
@@ -318,6 +318,11 @@ h2 {
         padding: 15px;
     }
 }
+
+@media (hover: hover) {
+    .project-item:hover { background: rgba(0,255,102,0.05); color: #fff; }
+}
+.project-item { -webkit-tap-highlight-color: transparent; }
 
 /* --- SECTION 3: PROJECTS EXPLORER --- */
 .projects-section {
